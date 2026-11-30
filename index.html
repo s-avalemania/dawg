@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Canteens | University of Southern Mindanao</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="image/deej.png">
+  <link rel="apple-touch-icon" href="image/deej.png">
+  <meta name="description" content="USM Canteen Interactive Selling — real-time menus, prices, and campus dining for the University of Southern Mindanao.">
+  <meta name="author" content="Ashley V. Alemania">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+
+  <!-- NAVIGATION (Home, About Us, Contact Us, Log In / Log Out) -->
+  <header class="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="logo">
+        <span class="logo__icon" aria-hidden="true">🍽️</span>
+        CAMPUS <span>CANTEENS</span>
+      </a>
+
+      <div class="nav__controls">
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle dark mode" title="Switch theme">
+          <span class="theme-btn__sun" aria-hidden="true">☀️</span>
+          <span class="theme-btn__moon" aria-hidden="true">🌙</span>
+        </button>
+
+        <input type="checkbox" id="menu-toggle" class="nav__check" aria-label="Toggle menu">
+        <label for="menu-toggle" class="nav__burger" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </label>
+
+        <nav class="nav__menu" aria-label="Main navigation">
+          <a href="#home" class="active">Home</a>
+          <a href="#about">About Us</a>
+          <a href="#contact">Contact Us</a>
+          <button type="button" class="btn btn--primary btn--sm js-open-auth" id="navLoginBtn">Log In</button>
+          <a href="#" class="nav-pill" id="navUserPill" hidden></a>
+          <button type="button" class="btn btn--ghost btn--sm" id="navLogoutBtn" hidden>Log Out</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION (Custom USM Canteen Photo Backdrop) -->
+    <section class="hero" id="home">
+      <img
+        src="image/ash.jpg"
+        alt="University of Southern Mindanao CSM Canteen surrounded by campus trees"
+        class="hero__bg-img"
+        onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='ash.jpg';}else{this.style.display='none';}"
+      >
+      <div class="hero__overlay" aria-hidden="true"></div>
+      <div class="hero__pattern" aria-hidden="true"></div>
+
+      <div class="hero__content">
+        <span class="hero__badge slide-up d1">University of Southern Mindanao · Kabacan Campus</span>
+        <h1 class="slide-up d2">
+          <span class="kinetic-title">USM Canteen</span><br>
+          Interactive Selling
+        </h1>
+        <p class="hero__sub slide-up d3">
+          Discover live menus across every USM college canteen, plan your daily meal allowance, and connect students with campus vendors in real time.
+        </p>
+        <p class="hero__type slide-up d3">
+          Serving live <span id="typed" class="hl"></span><span class="cursor">|</span>
+        </p>
+
+        <!-- Google-Style Sign-In Trigger Card -->
+        <div class="hero__signin-box slide-up d4" id="heroSigninBox">
+          <button type="button" class="google-btn js-open-auth">
+            <span class="google-btn__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20">
+                <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+                <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+              </svg>
+            </span>
+            <span>Continue with USM Account</span>
+          </button>
+          <p class="hero__signin-note">Click to confirm if you are a <strong>Student (@usm.edu)</strong> or <strong>Seller (@usm.bus)</strong></p>
+        </div>
+
+        <!-- Active Session Shortcut (Shown if already signed in) -->
+        <div class="hero__active-session slide-up d4" id="heroActiveSession" hidden></div>
+
+        <div class="hero__stats slide-up d4">
+          <div class="stat">
+            <strong>10 Colleges</strong>
+            <span>Campus Canteens</span>
+          </div>
+          <div class="stat">
+            <strong>Live Sync</strong>
+            <span>Instant Menu Updates</span>
+          </div>
+          <div class="stat">
+            <strong>Verified</strong>
+            <span>USM Email Access</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
+          <path d="M0,35 C320,85 1120,-15 1440,35 L1440,70 L0,70 Z"></path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- COLLEGE CANTEEN TICKER -->
+    <div class="ticker" aria-label="Participating USM college canteens">
+      <div class="ticker__track">
+        <span>CEIT Canteen</span><i>★</i>
+        <span>CHK Canteen</span><i>★</i>
+        <span>CSM Canteen</span><i>★</i>
+        <span>CBDEM Canteen</span><i>★</i>
+        <span>CHEFS Canteen</span><i>★</i>
+        <span>CED Canteen</span><i>★</i>
+        <span>CED2 Canteen</span><i>★</i>
+        <span>CASS Canteen</span><i>★</i>
+        <span>CFAS Canteen</span><i>★</i>
+        <span>CA Canteen</span><i>★</i>
+        <span>CEIT Canteen</span><i>★</i>
+        <span>CHK Canteen</span><i>★</i>
+        <span>CSM Canteen</span><i>★</i>
+        <span>CBDEM Canteen</span><i>★</i>
+        <span>CHEFS Canteen</span><i>★</i>
+        <span>CED Canteen</span><i>★</i>
+        <span>CED2 Canteen</span><i>★</i>
+        <span>CASS Canteen</span><i>★</i>
+        <span>CFAS Canteen</span><i>★</i>
+        <span>CA Canteen</span><i>★</i>
+      </div>
+    </div>
+
+    <!-- ABOUT US SECTION -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">About Us</span>
+          <h2>Built for the USM Campus Community</h2>
+          <p>Campus Canteens brings every college food stall at the University of Southern Mindanao into one real-time platform—helping students check prices before walking across campus and giving sellers a direct way to update availability.</p>
+        </div>
+
+        <div class="cards">
+          <article class="card reveal">
+            <div class="card__icon">
+              <svg viewBox="0 0 24 24"><path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 3c-2 2-3 5-3 8h3v10M17 3v8"/></svg>
+            </div>
+            <h3>Live Canteen Listings</h3>
+            <p>Browse meals, snacks, beverages, and desserts from all 10 college canteens with live availability status.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card__icon">
+              <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h3>Dedicated USM Portals</h3>
+            <p>Students sign in with <code>@usm.edu</code> to browse menus, while sellers sign in with <code>@usm.bus</code> and their college to publish dishes.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card__icon">
+              <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/></svg>
+            </div>
+            <h3>Smart Budget Tray</h3>
+            <p>Set your meal allowance in pesos and build a tray that calculates your total and remaining budget on the spot.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW PORTAL ACCESS WORKS -->
+    <section class="section section--light">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">How It Works</span>
+          <h2>Simple Two-Step USM Sign In</h2>
+          <p>Separate spaces keep student browsing fast and vendor menu management protected.</p>
+        </div>
+
+        <div class="steps">
+          <div class="step reveal">
+            <span class="step__num">1</span>
+            <h3>Click Log In</h3>
+            <p>Tap <strong>Continue with USM Account</strong> or <strong>Log In</strong> to open the role verification card.</p>
+          </div>
+          <div class="step reveal">
+            <span class="step__num">2</span>
+            <h3>Confirm Your Role</h3>
+            <p>Select whether you are a <strong>Student</strong> or a <strong>Canteen Seller</strong> to load the matching sign-in form.</p>
+          </div>
+          <div class="step reveal">
+            <span class="step__num">3</span>
+            <h3>Browse or Sell Live</h3>
+            <p>Students view all available food instantly; sellers post and update products for their college canteen.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT US SECTION -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">Contact Us</span>
+          <h2>Get in Touch with Campus Canteens</h2>
+          <p>Have a question about canteen listings, vendor onboarding, or campus coverage? Reach out directly.</p>
+        </div>
+
+        <div class="contact-grid reveal">
+          <div class="contact-info">
+            <div class="contact-item">
+              <span class="contact-item__icon" aria-hidden="true">📍</span>
+              <div>
+                <h3>Campus Location</h3>
+                <p>University of Southern Mindanao, Main Campus, Kabacan, Cotabato</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-item__icon" aria-hidden="true">✉️</span>
+              <div>
+                <h3>Official Support Email</h3>
+                <p>campuscanteens@usm.edu.ph</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-item__icon" aria-hidden="true">🕒</span>
+              <div>
+                <h3>Canteen Service Hours</h3>
+                <p>Monday – Saturday · 7:00 AM – 6:00 PM</p>
+              </div>
+            </div>
+          </div>
+
+          <form class="panel form" id="contactForm" autocomplete="off">
+            <h2>Send a Message</h2>
+            <label class="field">
+              <span>Your Name</span>
+              <input type="text" id="contactName" required maxlength="60" placeholder="Juan Dela Cruz">
+            </label>
+            <label class="field">
+              <span>Email Address</span>
+              <input type="email" id="contactEmail" required placeholder="you@usm.edu.ph">
+            </label>
+            <label class="field">
+              <span>Message</span>
+              <textarea id="contactMsg" required maxlength="300" placeholder="Write your inquiry or canteen suggestion..."></textarea>
+            </label>
+            <button type="submit" class="btn btn--primary">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <a href="index.html" class="logo">
+          <span class="logo__icon" aria-hidden="true">🍽️</span>
+          CAMPUS <span>CANTEENS</span>
+        </a>
+        <p>USM Canteen Interactive Selling — connecting University of Southern Mindanao students and campus food stalls.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+          <li><button type="button" class="footer-link-btn js-open-auth">Log In</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Campus Info</h4>
+        <ul>
+          <li>📍 USM Main Campus, Kabacan, Cotabato</li>
+          <li>✉️ campuscanteens@usm.edu.ph</li>
+          <li>🕒 Mon–Sat · 7:00 AM – 6:00 PM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>&copy; 2026 Campus Canteens · University of Southern Mindanao, Kabacan, Cotabato.</p>
+    </div>
+  </footer>
+
+  <!-- TWO-STEP POP-UP MODAL: STEP 1 (ROLE QUESTION) -> STEP 2 (STUDENT OR SELLER LOGIN) -->
+  <dialog class="auth-modal" id="authModal" aria-labelledby="authModalHeading">
+    <button type="button" class="modal__close" data-close-modal aria-label="Close">✕</button>
+
+    <!-- STEP 1: QUESTION CARD -->
+    <div class="auth-step" id="authStepQuestion">
+      <div class="auth-modal__brand">
+        <span class="auth-modal__badge">USM Portal Access</span>
+        <h2 id="authModalHeading">Are you a Student or a Seller?</h2>
+        <p>Confirm your role first to open the right USM login form.</p>
+      </div>
+
+      <div class="role-choice-grid">
+        <button type="button" class="role-choice" data-choose-role="student">
+          <span class="role-choice__icon" aria-hidden="true">🎓</span>
+          <span class="role-choice__text">
+            <strong>I am a Student</strong>
+            <small>Log in with your <code>@usm.edu</code> email to view available canteen food</small>
+          </span>
+          <span class="role-choice__arrow" aria-hidden="true">→</span>
+        </button>
+
+        <button type="button" class="role-choice role-choice--seller" data-choose-role="seller">
+          <span class="role-choice__icon" aria-hidden="true">🏪</span>
+          <span class="role-choice__text">
+            <strong>I am a Canteen Seller</strong>
+            <small>Log in with your <code>@usm.bus</code> email &amp; college to manage products</small>
+          </span>
+          <span class="role-choice__arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- STEP 2A: STUDENT LOGIN FORM -->
+    <div class="auth-step" id="authStepStudent" hidden>
+      <button type="button" class="back-btn js-auth-back">← Change role</button>
+      <div class="auth-modal__brand auth-modal__brand--left">
+        <span class="role-tag role-tag--student">🎓 Student Account</span>
+        <h2>Student Log In</h2>
+        <p>Use your official USM student email ending in <strong>@usm.edu</strong> or <strong>@usm.edu.ph</strong>.</p>
+      </div>
+
+      <div class="auth-error" id="studentError" role="alert" hidden></div>
+
+      <form class="form js-student-login" autocomplete="off" novalidate>
+        <label class="field">
+          <span>Full Name</span>
+          <input type="text" name="studentName" required maxlength="60" placeholder="e.g. Juan Dela Cruz">
+        </label>
+        <label class="field">
+          <span>USM Student Email</span>
+          <input type="email" name="studentEmail" required placeholder="juan.delacruz@usm.edu.ph">
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input type="password" name="studentPass" required minlength="4" placeholder="Enter your password">
+        </label>
+        <div class="portal-hint">
+          <span>Accepted: <code>@usm.edu</code> / <code>@usm.edu.ph</code></span>
+          <button type="button" class="link-btn js-demo-student">Fill sample</button>
+        </div>
+        <button type="submit" class="btn btn--primary btn--full">Sign In as Student →</button>
+      </form>
+    </div>
+
+    <!-- STEP 2B: SELLER LOGIN FORM -->
+    <div class="auth-step" id="authStepSeller" hidden>
+      <button type="button" class="back-btn js-auth-back">← Change role</button>
+      <div class="auth-modal__brand auth-modal__brand--left">
+        <span class="role-tag role-tag--seller">🏪 Seller Account</span>
+        <h2>Canteen Seller Log In</h2>
+        <p>Use your canteen business email ending in <strong>@usm.bus</strong> or <strong>@usm.bus.com</strong> and select your college.</p>
+      </div>
+
+      <div class="auth-error" id="sellerError" role="alert" hidden></div>
+
+      <form class="form js-seller-login" autocomplete="off" novalidate>
+        <label class="field">
+          <span>USM Business Email</span>
+          <input type="email" name="sellerEmail" required placeholder="CEITcanteen@usm.bus.com">
+        </label>
+        <label class="field">
+          <span>Select Your College</span>
+          <select name="sellerCollege" required>
+            <option value="">-- Choose your USM college --</option>
+            <option value="CEIT">CEIT — College of Engineering &amp; Information Technology</option>
+            <option value="CHK">CHK — College of Human Kinetics</option>
+            <option value="CSM">CSM — College of Science &amp; Mathematics</option>
+            <option value="CBDEM">CBDEM — College of Business, Dev. Economics &amp; Management</option>
+            <option value="CHEFS">CHEFS — College of Human Ecology &amp; Food Sciences</option>
+            <option value="CED">CED — College of Education</option>
+            <option value="CED2">CED2 — College of Education Annex</option>
+            <option value="CASS">CASS — College of Arts &amp; Social Sciences</option>
+            <option value="CFAS">CFAS — College of Fisheries &amp; Aquatic Sciences</option>
+            <option value="CA">CA — College of Agriculture</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input type="password" name="sellerPass" required minlength="4" placeholder="Enter your password">
+        </label>
+        <div class="portal-hint">
+          <span>Accepted: <code>@usm.bus</code> / <code>@usm.bus.com</code></span>
+          <button type="button" class="link-btn js-demo-seller">Fill sample</button>
+        </div>
+        <button type="submit" class="btn btn--dark btn--full">Sign In as Seller →</button>
+      </form>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/script.js"></script>
+</body>
+</html>

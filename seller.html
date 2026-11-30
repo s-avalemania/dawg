@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seller Dashboard | Campus Canteens</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="image/deej.png">
+  <link rel="apple-touch-icon" href="image/deej.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="seller">
+
+  <!-- NAVIGATION (No Student/Seller portal links in navbar) -->
+  <header class="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="logo">
+        <span class="logo__icon" aria-hidden="true">🍽️</span>
+        CAMPUS <span>CANTEENS</span>
+      </a>
+
+      <div class="nav__controls">
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle dark mode" title="Switch theme">
+          <span class="theme-btn__sun" aria-hidden="true">☀️</span>
+          <span class="theme-btn__moon" aria-hidden="true">🌙</span>
+        </button>
+
+        <input type="checkbox" id="menu-toggle" class="nav__check" aria-label="Toggle menu">
+        <label for="menu-toggle" class="nav__burger" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </label>
+
+        <nav class="nav__menu" aria-label="Seller navigation">
+          <a href="index.html">Home</a>
+          <a href="index.html#about">About Us</a>
+          <a href="index.html#contact">Contact Us</a>
+          <span class="nav-pill" id="navUserPill" hidden></span>
+          <button type="button" class="btn btn--primary btn--sm" id="navLogoutBtn" hidden>Log Out</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE BANNER -->
+  <section class="page-head">
+    <div class="container">
+      <span class="page-head__tag">🏪 Canteen Vendor Portal · Live Sync</span>
+      <h1>Seller <span class="hl">Dashboard</span></h1>
+      <p>Manage dishes, prices, and real-time availability for your USM college canteen.</p>
+    </div>
+  </section>
+
+  <!-- 1) ACCESS DENIED SHIELD (Blocks logged-in students from seller.html) -->
+  <section class="gate-wrap" id="studentBlockedGate" hidden>
+    <div class="container">
+      <article class="portal-card portal-card--blocked portal-card--centered">
+        <div class="blocked-icon" aria-hidden="true">🚫</div>
+        <span class="role-tag role-tag--danger">Access Restricted</span>
+        <h2>Students Cannot Access the Seller Page</h2>
+        <p id="blockedMessage">You are signed in with a student account. Only authorized canteen vendors using <strong>@usm.bus</strong> accounts can manage menus.</p>
+        <div class="blocked-actions">
+          <a href="student.html" class="btn btn--primary">← Return to Student Menu</a>
+          <button type="button" class="btn btn--outline" id="switchToSellerBtn">Log Out &amp; Sign In as Seller</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 2) SELLER LOGIN GATE (Shown when logged out) -->
+  <section class="gate-wrap" id="sellerLoginGate" hidden>
+    <div class="container">
+      <article class="portal-card portal-card--seller portal-card--centered">
+        <div class="portal-card__top">
+          <span class="role-tag role-tag--seller">🔒 Vendor Authentication</span>
+          <h2>Canteen Seller Sign In</h2>
+          <p>Sign in with your <strong>@usm.bus</strong> or <strong>@usm.bus.com</strong> email and choose your college.</p>
+        </div>
+
+        <div class="auth-error" id="sellerGateError" role="alert" hidden></div>
+
+        <form class="form js-seller-login" autocomplete="off" novalidate>
+          <label class="field">
+            <span>USM Business Email</span>
+            <input type="email" name="sellerEmail" required placeholder="CEITcanteen@usm.bus.com">
+          </label>
+
+          <label class="field">
+            <span>Select Your College</span>
+            <select name="sellerCollege" required>
+              <option value="">-- Choose your USM college --</option>
+              <option value="CEIT">CEIT — College of Engineering &amp; Information Technology</option>
+              <option value="CHK">CHK — College of Human Kinetics</option>
+              <option value="CSM">CSM — College of Science &amp; Mathematics</option>
+              <option value="CBDEM">CBDEM — College of Business, Dev. Economics &amp; Management</option>
+              <option value="CHEFS">CHEFS — College of Human Ecology &amp; Food Sciences</option>
+              <option value="CED">CED — College of Education</option>
+              <option value="CED2">CED2 — College of Education Annex</option>
+              <option value="CASS">CASS — College of Arts &amp; Social Sciences</option>
+              <option value="CFAS">CFAS — College of Fisheries &amp; Aquatic Sciences</option>
+              <option value="CA">CA — College of Agriculture</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Vendor Password</span>
+            <input type="password" name="sellerPass" required minlength="4" placeholder="Enter your password">
+          </label>
+
+          <div class="portal-hint">
+            <span>Requires <code>@usm.bus</code> or <code>@usm.bus.com</code></span>
+            <button type="button" class="link-btn js-demo-seller">Fill sample</button>
+          </div>
+
+          <button type="submit" class="btn btn--dark btn--full">Unlock Seller Dashboard →</button>
+        </form>
+
+        <div class="portal-card__foot">
+          <a href="index.html">← Back to Home Page</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 3) PROTECTED SELLER DASHBOARD CONTENT -->
+  <main class="page-body" id="sellerContent" hidden>
+    <div class="container">
+      <div class="account-banner" id="sellerAccountBanner"></div>
+
+      <!-- KPI SUMMARY -->
+      <div class="kpi-grid" id="sellerKpiGrid"></div>
+
+      <div class="seller-top">
+        <div class="panel panel--compact" style="width:100%">
+          <div class="data-tools-row">
+            <div class="storage-meta">
+              <span id="storageText">Browser storage: 0 KB / 5,120 KB</span>
+              <div class="storage-bar"><div class="storage-bar__fill" id="storageFill"></div></div>
+            </div>
+            <div class="data-tools__btns">
+              <button type="button" class="mini" id="exportJsonBtn">⬇ Export JSON</button>
+              <label class="mini mini--file">
+                ⬆ Import JSON
+                <input type="file" id="importJsonInput" accept="application/json,.json" hidden>
+              </label>
+              <button type="button" class="mini" id="resetDemoBtn">↺ Load Sample Menu</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dash">
+        <section class="panel">
+          <h2 id="formTitle">Add food</h2>
+          <form class="form" id="form" autocomplete="off">
+            <div>
+              <label for="photo" class="photo-prev" id="prev" title="Click or drop a food photo here">
+                <span>📷 Click or drop a food photo</span>
+              </label>
+              <input type="file" id="photo" accept="image/*" class="sr-only">
+              <div class="photo-actions">
+                <label for="photo" class="link-btn">Choose image</label>
+                <button type="button" class="link-btn link-btn--danger" id="clearPhoto" hidden>Remove picture</button>
+              </div>
+            </div>
+            <label class="field">
+              <span>Food name</span>
+              <input type="text" id="name" maxlength="60" required placeholder="e.g. Pork Siomai (4 pcs)">
+            </label>
+            <div class="form__row">
+              <label class="field">
+                <span>Price (₱)</span>
+                <input type="number" id="price" min="0" step="0.25" required placeholder="0.00">
+              </label>
+              <label class="field">
+                <span>Category</span>
+                <select id="category"></select>
+              </label>
+            </div>
+            <label class="field">
+              <span>Description</span>
+              <textarea id="desc" maxlength="200" placeholder="Short description (optional)"></textarea>
+            </label>
+            <label class="field">
+              <span>Availability</span>
+              <select id="available">
+                <option value="yes">Available</option>
+                <option value="no">Sold out</option>
+              </select>
+            </label>
+            <div class="form__btns">
+              <button type="submit" class="btn btn--primary" id="saveBtn">Add food</button>
+              <button type="button" class="btn btn--outline" id="cancelBtn" hidden>Cancel edit</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel">
+          <h2 id="listTitle">Your food</h2>
+          <div class="rows" id="rows"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <a href="index.html" class="logo">
+          <span class="logo__icon" aria-hidden="true">🍽️</span>
+          CAMPUS <span>CANTEENS</span>
+        </a>
+        <p>University of Southern Mindanao Vendor Management Portal.</p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#about">About Us</a></li>
+          <li><a href="index.html#contact">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Campus Info</h4>
+        <ul>
+          <li>📍 USM Main Campus, Kabacan, Cotabato</li>
+          <li>✉️ campuscanteens@usm.edu.ph</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>&copy; 2026 Campus Canteens · University of Southern Mindanao.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/script.js"></script>
+</body>
+</html>
